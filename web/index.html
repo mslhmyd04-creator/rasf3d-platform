@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11132a">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="رصف 3D، طباعة ثلاثية الأبعاد حسب الطلب. اطلب طباعة قطعتك أو تسوّق المنتجات المطبوعة وتابع التنفيذ.">
+  <title>رصف 3D | اطبع فكرتك</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png" type="image/png">
+  <script src="pricing.js" defer></script>
+  <script src="bundle.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">انتقل إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="#home" aria-label="رصف ثري دي، الرئيسية">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>رصف <bdi>3D</bdi><small>RASF 3D</small></span>
+      </a>
+      <nav aria-label="التنقل الرئيسي">
+        <a href="#home" data-page="home">الرئيسية</a><a href="#quote" data-page="quote">طلب طباعة</a>
+        <a href="#store" data-page="store">المتجر</a><a href="#orders" data-page="orders">طلباتي</a>
+      </nav>
+      <div class="header-actions">
+        <a class="subtle" href="#admin" data-page="admin" hidden>لوحة الإدارة</a>
+        <button class="button outline" id="open-account" type="button">تسجيل الدخول</button>
+      </div>
+    </div>
+  </header>
+  <main id="content" tabindex="-1">
+    <section id="page-home" data-screen>
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <span class="tag"><i></i> طباعة ثلاثية الأبعاد حسب الطلب</span>
+            <h1>اطبع فكرتك<span>.</span></h1>
+            <p>من ملف التصميم إلى قطعة بإيدك. اختر الخامة والألوان، واحصل على تقدير فوري قبل اعتماد طلبك.</p>
+            <div class="actions">
+              <a class="button solid" href="#quote">ابدأ طلب طباعة <span aria-hidden="true">←</span></a>
+              <a class="button ghost" href="#store">تصفّح المتجر</a>
+            </div>
+          </div>
+          <div class="hero-art"><img src="assets/printed-parts.webp" alt="منظّم مكتب بنفسجي وأخضر وقطع مطبوعة ثلاثية الأبعاد" width="960" height="720"></div>
+        </div>
+      </div>
+      <div class="wrap start-grid" aria-label="خدمات رصف">
+        <a class="tile" href="#quote"><span class="tile-icon" aria-hidden="true">↑</span><h2>اطلب طباعة</h2><p>ملف ثلاثي الأبعاد أو رسم مرجعي.</p><span aria-hidden="true">←</span></a>
+        <a class="tile" href="#store"><span class="tile-icon" aria-hidden="true">◇</span><h2>تسوّق قطعًا جاهزة</h2><p>منظمات وقطع ومجسمات مطبوعة.</p><span aria-hidden="true">←</span></a>
+        <a class="tile" href="#orders"><span class="tile-icon" aria-hidden="true">↻</span><h2>تابع طلبك</h2><p>حالة التنفيذ والمحادثة في مكان واحد.</p><span aria-hidden="true">←</span></a>
+      </div>
+    </section>
+    <section class="wrap page" id="page-quote" data-screen hidden>
+      <header class="page-head"><h1>طلب طباعة</h1><p>أضف تفاصيل القطعة لتحصل على تقدير أولي بالدولار.</p></header>
+      <div class="columns">
+        <form class="card" id="quote-form">
+          <fieldset>
+            <legend>ملفات العمل</legend>
+            <label>اسم القطعة <input name="title" maxlength="100" placeholder="مثلًا، حامل جهاز أو مجسم معماري" required></label>
+            <label class="file-drop">اختر ملفًا ثلاثي الأبعاد أو صورة مرجعية
+              <input type="file" name="files" accept=".stl,.3mf,.obj,.step,.stp,.pdf,.jpg,.jpeg,.png,.webp" multiple>
+              <small>STL، 3MF، OBJ، STEP، PDF أو صور.</small>
+            </label>
+            <p id="picked-files" class="muted" aria-live="polite">حتى 5 ملفات، بحد أقصى 20 ميغابايت لكل ملف.</p>
+          </fieldset>
+          <fieldset>
+            <legend>مواصفات الطباعة</legend>
+            <div class="field-grid">
+              <label>الخامة <select name="material" id="material"></select></label>
+              <label>عدد القطع <input type="number" name="quantity" min="1" max="1000" step="1" value="1" required></label>
+              <label>وزن القطعة مع الهدر (غرام) <input type="number" name="grams" min="0.1" max="10000" step="0.1" placeholder="125"></label>
+              <label>وقت الطباعة للقطعة (ساعة) <input type="number" name="hours" min="0.1" max="240" step="0.1" placeholder="4"></label>
+              <label>طبقة الطباعة <select name="layer"><option value="0.20">0.20 مم</option><option value="0.16">0.16 مم</option><option value="0.12">0.12 مم</option></select></label>
+              <label>وقت التصميم المطلوب (ساعة) <input type="number" name="design" min="0" max="100" step="0.1" value="0" required></label>
+            </div>
+            <small class="muted">أدخل الوزن والمدة للتقدير الفوري، أو أرسل الملف ليقدّره فريق الطباعة.</small>
+            <div class="swatch-group">
+              <span>الألوان المطلوبة</span>
+              <div id="colors" class="swatches" role="group" aria-label="الألوان، اختر حتى أربعة"></div>
+              <small id="color-hint" aria-live="polite">يمكن اختيار ما يصل إلى أربعة ألوان.</small>
+            </div>
+            <label>ملاحظات التنفيذ <textarea name="notes" rows="3" maxlength="1200" placeholder="الأبعاد، اتجاه الألوان، أو طريقة الاستخدام"></textarea></label>
+          </fieldset>
+          <fieldset>
+            <legend>التسليم والتواصل</legend>
+            <div class="field-grid">
+              <label>طريقة التسليم <select name="delivery"><option value="pickup">استلام من الورشة</option><option value="courier">توصيل</option></select></label>
+              <label>موعد التسليم المطلوب <input type="date" name="date" required></label>
+              <label>اسم العميل <input name="customer" maxlength="80" required></label>
+              <label>رقم التواصل <input name="phone" dir="ltr" type="tel" minlength="6" maxlength="24" placeholder="+967" required></label>
+            </div>
+            <label id="quote-address" hidden>المدينة والحي أو رابط الموقع <input name="address" maxlength="300"></label>
+          </fieldset>
+          <button class="button solid" type="submit">إرسال الطلب <span aria-hidden="true">←</span></button>
+          <p id="quote-message" class="notice" role="status" hidden></p>
+        </form>
+        <aside class="card summary">
+          <h2>تقدير السعر</h2>
+          <dl id="quote-breakdown" aria-live="polite"></dl>
+          <div class="total"><span>الإجمالي التقديري</span><strong id="quote-total" dir="ltr">—</strong></div>
+          <p class="muted">التقدير مبني على الوزن والمدة المدخلين. يراجع فريق الطباعة الملف والموعد قبل عرض السعر النهائي.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="wrap page" id="page-store" data-screen hidden>
+      <header class="page-head"><h1>المتجر</h1><p>قطع مطبوعة يمكن طلبها مباشرة.</p></header>
+      <div class="columns">
+        <div class="products" id="products"></div>
+        <form class="card summary" id="cart-form">
+          <h2>سلة الشراء</h2>
+          <div id="cart" aria-live="polite"></div>
+          <div class="total"><span>الإجمالي</span><strong id="cart-total" dir="ltr">$0.00</strong></div>
+          <label>اسم العميل <input name="customer" maxlength="80" required></label>
+          <label>رقم التواصل <input name="phone" dir="ltr" type="tel" minlength="6" maxlength="24" required></label>
+          <label>طريقة التسليم <select name="delivery"><option value="pickup">استلام من الورشة</option><option value="courier">توصيل</option></select></label>
+          <label id="cart-address" hidden>المدينة والحي أو رابط الموقع <input name="address" maxlength="300"></label>
+          <label>موعد التسليم المطلوب <input type="date" name="date" required></label>
+          <button class="button solid" type="submit">إرسال طلب الشراء</button>
+          <p id="cart-message" class="notice" role="status" hidden></p>
+          <p class="muted">يتواصل معك الفريق لتأكيد التسليم وطريقة الدفع.</p>
+        </form>
+      </div>
+    </section>
+    <section class="wrap page" id="page-orders" data-screen hidden>
+      <header class="page-head"><h1>طلباتي</h1><p>اطّلع على التقدير، تابع حالة التنفيذ، وراسل فريق رصف.</p></header>
+      <div class="columns orders-layout">
+        <div class="card" id="orders-list"></div>
+        <section class="card" id="order-detail" aria-label="تفاصيل الطلب"></section>
+      </div>
+    </section>
+    <section class="wrap page" id="page-admin" data-screen hidden>
+      <header class="page-head"><h1>لوحة الإدارة</h1><p>رتّب الطلبات، وحدّث المنتجات، وتابع التحصيل.</p></header>
+      <p id="admin-error" class="notice" role="status" hidden></p>
+      <div id="admin-content" hidden>
+      <div id="stats" class="stats"></div>
+      <div class="card">
+        <h2>الطلبات</h2>
+        <div class="field-grid">
+          <label>البحث برقم الطلب أو العميل <input id="admin-search" type="search" placeholder="ابحث هنا"></label>
+          <label>تصفية الحالة <select id="admin-status"><option value="">جميع الحالات</option></select></label>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>الطلب</th><th>العميل</th><th>التسليم</th><th>الحالة</th><th>السعر</th><th>التحصيل</th><th>التفاصيل</th></tr></thead><tbody id="admin-orders"></tbody></table></div>
+      </div>
+      <div class="columns admin-lower">
+        <div class="card"><h2>إدارة المنتجات</h2><div id="catalog-admin"></div></div>
+        <div class="card" id="admin-detail"><h2>تفاصيل الطلب</h2><p class="muted">اختر طلبًا لعرض الملفات والمراسلات.</p></div>
+      </div>
+      <div class="card admin-lower">
+        <h2>إعدادات التسعير والتوصيل</h2><div id="settings-admin"></div>
+      </div>
+      <div class="card admin-lower">
+        <h2>العملاء والتحصيل</h2>
+        <div class="table-wrap"><table><thead><tr><th>العميل</th><th>رقم التواصل</th><th>عدد الطلبات</th><th>المبلغ المحصّل</th></tr></thead><tbody id="admin-customers"></tbody></table></div>
+      </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-row"><span>رصف <bdi>3D</bdi></span><small id="business-contact">طباعة ثلاثية الأبعاد حسب الطلب</small></div></footer>
+  <dialog id="account" aria-labelledby="account-title">
+    <div class="dialog-top"><h2 id="account-title">تسجيل الدخول</h2><form method="dialog"><button class="close" type="submit" aria-label="إغلاق">×</button></form></div>
+    <div class="auth-tabs" aria-label="خيارات الحساب">
+      <button type="button" data-auth="login">الدخول</button><button type="button" data-auth="signup">حساب جديد</button>
+      <button type="button" data-auth="phone">الهاتف</button><button type="button" data-auth="reset">استعادة كلمة المرور</button>
+    </div>
+    <div id="auth-fields"></div>
+    <button id="google-login" class="button outline full" type="button"><bdi>G</bdi> المتابعة عبر Google</button>
+    <button id="sign-out" class="button ghost full" type="button" hidden>تسجيل الخروج</button>
+    <p id="auth-response" class="notice" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

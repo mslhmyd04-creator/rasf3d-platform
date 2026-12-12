@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">رصف 3D</string>
+    <string name="headline">اطبع فكرتك.</string>
+    <string name="subtitle">ارفع نموذجك، اختر الألوان، وتابع تنفيذ طلبك من جوالك.</string>
+    <string name="print">طلب طباعة</string>
+    <string name="store">تصفّح المتجر</string>
+    <string name="orders">طلباتي ومحادثاتي</string>
+    <string name="not_configured">هذا البناء يحتاج إلى عنوان موقع رصف.</string>
+    <string name="no_browser">ثبّت متصفحًا لفتح منصة رصف.</string>
+    <style name="RasfTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:colorAccent">#6D48F5</item>
+        <item name="android:windowBackground">#F6F7FC</item>
+        <item name="android:statusBarColor">#11132A</item>
+        <item name="android:navigationBarColor">#11132A</item>
+    </style>
+</resources>
