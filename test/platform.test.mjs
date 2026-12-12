@@ -29,7 +29,7 @@ test('order workflow, catalog inventory, and isolation between accounts', async 
       create function storage.filename(text) returns text language sql as $$ select reverse(split_part(reverse($1),'/',1)) $$;
       create function storage.extension(text) returns text language sql as $$ select reverse(split_part(reverse($1),'.',1)) $$;
     `);
-    await db.exec(await readFile(new URL('../supabase/migrations/20261212010000_platform.sql', import.meta.url), 'utf8'));
+    await db.exec(await readFile(new URL('../supabase/migrations/20261212002910_rasf_platform_explicit_owner_and_staff_policies.sql', import.meta.url), 'utf8'));
     await db.exec(`insert into auth.users values ('${customer}'), ('${other}'), ('${staff}');
       insert into rasf_private.staff values ('${staff}');
       insert into public.products(id,name,price,stock) values ('${product}','قطعة',5,2);`);
