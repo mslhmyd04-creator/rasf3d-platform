@@ -22,7 +22,6 @@ jobs:
           name: rasf3d-web
           path: dist
   android:
-    if: vars.RASF_SITE_URL != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +32,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: gradle -p android :app:assembleDebug "-PrasfSiteUrl=$RASF_SITE_URL"
+      - name: Build Android debug APK
+        run: |
+          if [ -n "$RASF_SITE_URL" ]; then
+            gradle -p android :app:assembleDebug "-PrasfSiteUrl=$RASF_SITE_URL"
+          else
+            gradle -p android :app:assembleDebug
+          fi
         env:
           RASF_SITE_URL: ${{ vars.RASF_SITE_URL }}
       - uses: actions/upload-artifact@v4

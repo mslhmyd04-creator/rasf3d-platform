@@ -2,6 +2,8 @@
 
 منصة عربية للطباعة ثلاثية الأبعاد ومتجر للقطع المطبوعة. يمكن للعميل طلب طباعة حتى أربعة ألوان أو شراء قطعة متوفرة، ثم متابعة السعر والتسليم ومراسلة الورشة. تدير لوحة الإدارة المنتجات والمخزون والطلبات والتحصيل.
 
+[معاينة رصف 3D](https://rasf3d-platform.mslhmyd04.chatgpt.site/)
+
 ## تشغيل الموقع
 
 يتطلب المشروع Node.js 22 أو أحدث.
@@ -50,4 +52,4 @@ on conflict do nothing;
 gradle -p android :app:assembleDebug "-PrasfSiteUrl=https://example.com"
 ~~~
 
-استخدم عنوان HTTPS المنشور. ينتج ملف `android/app/build/outputs/apk/debug/app-debug.apk` للاختبار. يمكن ضبط متغير المستودع `RASF_SITE_URL` لتجميع نسخة الاختبار عبر Actions. النشر في Google Play يتطلب إعداد التوقيع وحساب النشر واتباع متطلبات المتجر.
+يستخدم البناء عنوان معاينة رصف افتراضيًا. غيّر قيمة `rasfSiteUrl` عند تغيير نطاق الموقع. ينتج ملف `android/app/build/outputs/apk/debug/app-debug.apk` للاختبار. يمكن ضبط متغير المستودع `RASF_SITE_URL` لتجميع نسخة الاختبار عبر Actions. النشر في Google Play يتطلب إعداد التوقيع وحساب النشر واتباع متطلبات المتجر.
